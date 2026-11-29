@@ -1,11 +1,13 @@
 import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router";
 import CommentForm from "../components/CommentForm";
+import { useAuth } from "../context/AuthContext";
 
 const API = "https://jsonplaceholder.typicode.com";
 
 function IndividualPostPage() {
   const { postId } = useParams();
+  const { isAuthenticated } = useAuth();
 
   const [post, setPost] = useState(null);
   const [user, setUser] = useState(null);
@@ -94,7 +96,13 @@ function IndividualPostPage() {
 
       <h2>Comments</h2>
 
-      <CommentForm addComment={addComment} />
+      {isAuthenticated ? (
+        <CommentForm addComment={addComment} />
+      ) : (
+        <p className="login-prompt">
+          <Link to="/login" state={{ from: '/post/${postId}' }}>Log in</Link> to leave a comment.
+        </p>
+      )}
 
       {comments.length === 0 ? (
         <p>No comments yet. Be the first to comment!</p>
