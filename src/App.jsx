@@ -4,6 +4,9 @@ import Footer from "./components/Footer";
 import BlogPostsPage from "./pages/BlogPostsPage";
 import IndividualPostPage from "./pages/IndividualPostPage";
 import ContactPage from "./pages/ContactPage";
+import HomePage from "./pages/HomePage";
+import LoginPage from "./pages/LoginPage";
+import ProtectedRoute from "./components/ProtectedRoute";
 
 import { Routes, Route } from "react-router";
 
@@ -16,8 +19,13 @@ function App() {
 
       <main className="container">
         <Routes>
-          <Route
+          <Route 
             path="/"
+            element={<HomePage />}
+          />
+
+          <Route
+            path="/posts"
             element={<BlogPostsPage />}
           />
 
@@ -27,8 +35,13 @@ function App() {
           />
 
           <Route
+            path="/login"
+            element={<LoginPage />}
+          />
+
+          <Route
             path="/contact"
-            element={<ContactPage />}
+            element={<ProtectedRoute><ContactPage /></ProtectedRoute>}
           />
         </Routes>
       </main>
