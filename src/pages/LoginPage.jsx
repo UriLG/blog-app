@@ -48,7 +48,7 @@ function LoginPage() {
     return (
         <div className="auth-card">
             <h2>Log in</h2>
-            <p className="auth-hint"> Demo Login: username <code>Samanta</code>, password <code>password123</code> </p>
+            <p className="auth-hint"> Demo Login: username <code>Samantha</code>, password <code>password123</code> </p>
             <form onSubmit={handleSubmit}>
                 <input 
                 type="text"
