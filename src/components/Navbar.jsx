@@ -1,5 +1,6 @@
 import { Link } from "react-router";
 import { useTheme } from "../context/ThemeContext";
+import { useAuth } from "../context/AuthContext";
 
 function Navbar() {
   const { theme, toggleTheme } = useTheme();
@@ -16,6 +17,12 @@ function Navbar() {
         <li>
           <Link to="/">
             Home
+          </Link>
+        </li>
+
+        <li>
+          <Link to="/posts">
+            Blog Posts
           </Link>
         </li>
 

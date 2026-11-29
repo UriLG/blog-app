@@ -27,7 +27,7 @@ function LoginPage() {
         setSubmitting(true);
 
         try {
-            await login(username, password);
+            await login(username.trim(), password);
             navigate(redirectTo, { replace: true });
         } catch (err) {
             setError(err.message);
@@ -48,7 +48,7 @@ function LoginPage() {
     return (
         <div className="auth-card">
             <h2>Log in</h2>
-            <p className="auth-hint"> Demo Login: username <code>demo</code>, password <code>password123</code> </p>
+            <p className="auth-hint"> Demo Login: username <code>Samanta</code>, password <code>password123</code> </p>
             <form onSubmit={handleSubmit}>
                 <input 
                 type="text"
@@ -64,7 +64,7 @@ function LoginPage() {
                 onChange={(e) => setPassword(e.target.value)}
                 autoComplete="current-password"
                 />
-                {error && <p className="error">{error}</p>}
+                {error && <p className="error-message">{error}</p>}
                 <button type="submit" className="btn btn-primary" disabled={submitting}>
                     {submitting ? "Logging in..." : "Log in"}
                 </button>

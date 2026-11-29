@@ -80,7 +80,7 @@ function IndividualPostPage() {
 
   return (
     <div className="blog-post">
-      <Link to="/" className="back-link">← Back to posts</Link>
+      <Link to="/posts" className="back-link">← Back to posts</Link>
 
       <h1>{post.title}</h1>
 
@@ -100,7 +100,7 @@ function IndividualPostPage() {
         <CommentForm addComment={addComment} />
       ) : (
         <p className="login-prompt">
-          <Link to="/login" state={{ from: '/post/${postId}' }}>Log in</Link> to leave a comment.
+          <Link to="/login" state={{ from: `/post/${postId}` }}>Log in</Link> to leave a comment.
         </p>
       )}
 
